@@ -1,0 +1,59 @@
+#include<stdio.h>
+
+//Plans
+#define DAILY_PLAN 1
+#define WEEKLY_PLAN 2
+#define MONTHLY_PLAN 3
+
+//Rate
+#define DAILY_RATE 1000
+#define WEEKLY_RATE 6500
+#define MONTHLY_RATE 25000
+#define RECONNECTION_FEE 500
+
+//Limits
+#define MIN_PERIOD 1
+#define MAX_PERIOD 30
+
+//Answer
+#define YES 1
+#define NO 0
+
+int main()
+{
+    int planCode, rate, missed, periods, planCharge, reconnection, total;
+    const char *planName, *unit;
+    char next;
+
+    printf("PAY-AS-YOU-GO-SOLAR-BILL\n");
+
+    //Plan input
+    printf("ENTER PLAN CODE (1-Daily, 2-Weekly, 3-Monthly): ");
+
+    if(scanf("%d%c",&planCode,&next) != 2 || next !='\n' || (planCode != DAILY_PLAN && planCode != WEEKLY_PLAN && planCode != MONTHLY_PLAN))
+    {
+        printf("Rejected!!!, Plan must be %d or %d or %d\n",DAILY_PLAN,WEEKLY_PLAN,MONTHLY_PLAN);
+        return 1;
+    }
+
+    //Plan period
+    printf("ENTER NUMBER OF DAYS, WEEKS OR MONTHS (%d - %d): ",MIN_PERIOD,MAX_PERIOD);
+
+    if(scanf("%d%c",&periods,&next) != 2 || next !='\n' || periods < MIN_PERIOD || periods > MAX_PERIOD)
+    {
+        printf("Rejected!!!, Number of days, weeks or months must be a whole number from %d to %d\n",MIN_PERIOD,MAX_PERIOD);
+        return 1;
+    }
+
+    //Missed payment
+    printf("MISSED THE LAST PAYMENT? (%d-Yes OR %d-No): ",YES,NO);
+
+    if(scanf("%d%c",&missed,&next) != 2 || next !='\n' || (missed != YES && missed != NO))
+    {
+        printf("Rejected!!!, Missed the last payment must be either %d (Yes) or %d (No)\n",YES,NO);
+        return 1;
+    }
+
+
+    return 0;
+}
