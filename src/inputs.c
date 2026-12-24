@@ -9,7 +9,7 @@
 #define DAILY_RATE 1000
 #define WEEKLY_RATE 6500
 #define MONTHLY_RATE 25000
-#define RECONNECTION_FEE 500
+#define RECONNECTION_FEE 5000
 
 //Limits
 #define MIN_PERIOD 1
