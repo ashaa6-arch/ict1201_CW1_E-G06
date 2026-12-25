@@ -1,0 +1,23 @@
+# Documentation: Pay-as-you-go Solar Bill
+
+## Purpose
+Calculates how much a tenant pays for solar power.
+
+## Inputs
+- Plan code: 1 (Daily), 2 (Weekly), 3 (Monthly)
+- Number of periods: 1 to 30
+- Missed last payment: 1 (Yes), 0 (No)
+
+## Process
+1. Read and check each input.
+2. Plan charge = plan rate x number of periods.
+3. Add UGX 5,000 if the last payment was missed.
+4. Print the receipt.
+
+## Output
+A receipt showing the plan, periods, plan charge,
+reconnection fee and total payment.
+
+## Errors
+An invalid input shows a "Rejected" message and
+the program stops without a receipt.
