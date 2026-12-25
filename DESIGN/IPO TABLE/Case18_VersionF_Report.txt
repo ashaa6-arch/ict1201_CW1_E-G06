@@ -1,0 +1,235 @@
+Case 18, Version F: Power, Water and Solar Bills
+Pay-as-you-go solar bill for a landlord who bills tenants
+1. Input-Process-Output table and rules
+1.1 Input-Process-Output table
+InputProcessOutput1. Plan code
+(1 = daily, 2 = weekly, 3 = monthly)
+2. Number of days, weeks or months paid for
+(1 to 30)
+3. Missed the last payment
+(1 = yes, 0 = no)1. Check each input as it is typed. If it is impossible, reject it and stop.
+2. Choose the rate that matches the plan code.
+3. Plan charge = periods × rate
+4. Reconnection fee = 5,000 if the last payment was missed, otherwise 0
+5. Total to pay = plan charge + reconnection feeValid inputs: a payment slip showing the plan, periods, rate, plan charge, reconnection fee and total to pay, in UGX.
+Impossible input: a message naming the wrong input. No slip and no total.
+
+1.3 Rules for Version F
+1. The daily plan (code 1) costs UGX 1,000 per day.
+2. The weekly plan (code 2) costs UGX 6,500 per week.
+3. The monthly plan (code 3) costs UGX 25,000 per month.
+4. The customer pays for 1 to 30 periods. A period is a day, a week or a month, according to the plan.
+5. The plan charge is the number of periods multiplied by the rate for the plan.
+6. If the customer missed the last payment, a reconnection fee of UGX 5,000 is added once, however many periods are paid for. If not, the fee is 0.
+7. The total to pay is the plan charge plus the reconnection fee.
+8. The plan code must be 1, 2 or 3; the periods must be a whole number from 1 to 30; the missed payment answer must be 1 or 0. Anything else is impossible input.
+9. When an input is impossible, the program names it and stops at once. It does not ask for the remaining inputs or print a slip.
+2. Pseudocode
+BEGIN
+    // Named constants
+    CONSTANT DAILY_PLAN = 1, WEEKLY_PLAN = 2, MONTHLY_PLAN = 3
+    CONSTANT DAILY_RATE = 1000, WEEKLY_RATE = 6500, MONTHLY_RATE = 25000
+    CONSTANT RECONNECTION_FEE = 5000
+    CONSTANT MIN_PERIODS = 1, MAX_PERIODS = 30
+    CONSTANT YES = 1, NO = 0
+
+    // Input and checking
+    PROMPT "Plan code (1 = daily, 2 = weekly, 3 = monthly)"
+    INPUT planCode
+    IF planCode is not a whole number from DAILY_PLAN to MONTHLY_PLAN THEN
+        OUTPUT "Rejected: Plan code must be 1, 2 or 3."
+        STOP
+    END IF
+
+    PROMPT "Number of days, weeks or months paid for (1 to 30)"
+    INPUT periods
+    IF periods is not a whole number from MIN_PERIODS to MAX_PERIODS THEN
+        OUTPUT "Rejected: Number of days, weeks or months paid for
+                must be a whole number from 1 to 30."
+        STOP
+    END IF
+
+    PROMPT "Missed the last payment (1 = yes, 0 = no)"
+    INPUT missed
+    IF missed is not YES and missed is not NO THEN
+        OUTPUT "Rejected: Missed the last payment must be 1 (yes) or 0 (no)."
+        STOP
+    END IF
+
+    // Choose the rate
+    IF planCode = DAILY_PLAN THEN
+        rate = DAILY_RATE
+        planName = "Daily", unit = "day(s)"
+    ELSE IF planCode = WEEKLY_PLAN THEN
+        rate = WEEKLY_RATE
+        planName = "Weekly", unit = "week(s)"
+    ELSE
+        rate = MONTHLY_RATE
+        planName = "Monthly", unit = "month(s)"
+    END IF
+
+    // Work out the bill
+    planCharge = periods * rate
+    IF missed = YES THEN
+        reconnection = RECONNECTION_FEE
+    ELSE
+        reconnection = 0
+    END IF
+    total = planCharge + reconnection
+
+    // Print the slip
+    OUTPUT planName, periods, unit, rate
+    OUTPUT planCharge, reconnection, total
+END
+
+3. Flowchart
+Circles A and B are connectors: the flow leaves one circle and continues at the circle with the same letter.
+
+
+4. C source code
+File: solar_bill.c (submitted with this report)
+/*
+ * Case 18, Version F: Power, Water and Solar Bills
+ * Pay-as-you-go solar bill for a landlord who bills tenants.
+ *
+ * The program asks for the plan code, the number of periods paid for and
+ * whether the last payment was missed. It then prints a payment slip.
+ * If an input is impossible, it names the wrong input and stops
+ * without printing a slip.
+ */
+#include <stdio.h>
+
+/* Plan codes */
+#define DAILY_PLAN   1
+#define WEEKLY_PLAN  2
+#define MONTHLY_PLAN 3
+
+/* Rates and fee in UGX */
+#define DAILY_RATE       1000
+#define WEEKLY_RATE      6500
+#define MONTHLY_RATE     25000
+#define RECONNECTION_FEE 5000
+
+/* Limits */
+#define MIN_PERIODS 1
+#define MAX_PERIODS 30
+
+/* Answers to the yes/no question */
+#define YES 1
+#define NO  0
+
+int main(void)
+{
+    int planCode, periods, missed;
+    int rate, planCharge, reconnection, total;
+    char next;              /* the character typed straight after a number */
+    const char *planName;
+    const char *unit;
+
+    printf("PAY-AS-YOU-GO SOLAR BILL\n\n");
+
+    /*
+     * "%5d%c" reads a number of up to 5 characters and the character after it.
+     * If that character is not Enter, the user typed something like 2.5 or 3abc,
+     * which is not a whole number.
+     */
+
+    /* Input 1: plan code */
+    printf("Plan code (1 = daily, 2 = weekly, 3 = monthly): ");
+    if (scanf("%5d%c", &planCode, &next) != 2 || next != '\n'
+        || planCode < DAILY_PLAN || planCode > MONTHLY_PLAN)
+    {
+        printf("\nRejected: Plan code must be %d, %d or %d.\n",
+               DAILY_PLAN, WEEKLY_PLAN, MONTHLY_PLAN);
+        return 1;
+    }
+
+    /* Input 2: number of periods */
+    printf("Number of days, weeks or months paid for (%d to %d): ",
+           MIN_PERIODS, MAX_PERIODS);
+    if (scanf("%5d%c", &periods, &next) != 2 || next != '\n'
+        || periods < MIN_PERIODS || periods > MAX_PERIODS)
+    {
+        printf("\nRejected: Number of days, weeks or months paid for must be\n"
+               "a whole number from %d to %d.\n", MIN_PERIODS, MAX_PERIODS);
+        return 1;
+    }
+
+    /* Input 3: missed the last payment */
+    printf("Missed the last payment (1 = yes, 0 = no): ");
+    if (scanf("%5d%c", &missed, &next) != 2 || next != '\n'
+        || (missed != YES && missed != NO))
+    {
+        printf("\nRejected: Missed the last payment must be %d (yes) or %d (no).\n",
+               YES, NO);
+        return 1;
+    }
+
+    /* Choose the rate for the plan */
+    if (planCode == DAILY_PLAN)
+    {
+        rate = DAILY_RATE;
+        planName = "Daily";
+        unit = "day(s)";
+    }
+    else if (planCode == WEEKLY_PLAN)
+    {
+        rate = WEEKLY_RATE;
+        planName = "Weekly";
+        unit = "week(s)";
+    }
+    else
+    {
+        rate = MONTHLY_RATE;
+        planName = "Monthly";
+        unit = "month(s)";
+    }
+
+    /* Work out the bill */
+    planCharge = periods * rate;
+
+    if (missed == YES)
+    {
+        reconnection = RECONNECTION_FEE;
+    }
+    else
+    {
+        reconnection = 0;
+    }
+
+    total = planCharge + reconnection;
+
+    /* Print the slip */
+    printf("\n----------------------------------\n");
+    printf("        SOLAR PAYMENT SLIP\n");
+    printf("----------------------------------\n");
+    printf("Plan             : %s\n", planName);
+    printf("Paid for         : %d %s\n", periods, unit);
+    printf("Rate             : UGX %8d\n", rate);
+    printf("Plan charge      : UGX %8d\n", planCharge);
+    printf("Reconnection fee : UGX %8d\n", reconnection);
+    printf("----------------------------------\n");
+    printf("Total to pay     : UGX %8d\n", total);
+    printf("----------------------------------\n");
+
+    return 0;
+}
+5. Test results
+I ran the program once for each test row. Every result matched the expected output.
+My personal row (last digit of my registration number): [fill in]
+RowWhat it checksPlanPeriodsMissedPlan chargeFeeTotalMatch0One day1101,00001,000Yes1Most days, with reconnection130130,0005,00035,000Yes2One week2106,50006,500Yes3Four weeks, with reconnection24126,0005,00031,000Yes4One month31025,000025,000Yes5Twelve months, with reconnection3121300,0005,000305,000Yes6Seven days1707,00007,000Yes7Three months33075,000075,000Yes8Unknown plan code410RejectedNo slipNo totalYes9Periods below 1200RejectedNo slipNo totalYes
+In rows 8 and 9 the program stops at the wrong input, so the inputs after it are not asked for.
+Screenshots
+
+Row 0: One day
+Row 1: Most days, with reconnection
+Row 2: One week
+Row 3: Four weeks, with reconnection
+Row 4: One month
+Row 5: Twelve months, with reconnection
+Row 6: Seven days
+Row 7: Three months
+Row 8: Unknown plan code
+Row 9: Periods below 1
+1
+

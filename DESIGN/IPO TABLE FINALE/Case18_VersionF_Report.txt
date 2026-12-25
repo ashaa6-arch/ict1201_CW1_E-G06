@@ -1,0 +1,18 @@
+Case 18, Version F: Power, Water and Solar Bills
+Pay-as-you-go solar bill for a landlord who bills tenants
+1. Input-Process-Output table and rules
+1.1 Input-Process-Output table
+InputProcessOutput1. Plan code
+(1 = daily, 2 = weekly, 3 = monthly)
+2. Number of days, weeks or months paid for
+(1 to 30)
+3. Missed the last payment
+(1 = yes, 0 = no)1. Check each input as it is typed. If it is impossible, reject it and stop.
+2. Choose the rate that matches the plan code.
+3. Plan charge = periods × rate
+4. Reconnection fee = 5,000 if the last payment was missed, otherwise 0
+5. Total to pay = plan charge + reconnection feeValid inputs: a payment slip showing the plan, periods, rate, plan charge, reconnection fee and total to pay, in UGX.
+Impossible input: a message naming the wrong input. No slip and no total.
+
+
+
