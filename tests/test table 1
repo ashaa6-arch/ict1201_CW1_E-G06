@@ -1,0 +1,17 @@
+TEST TABLE - 1
+Missed: 1 = yes, 0 = no. Amounts in UGX.
+
+Row  Plan  Periods  Missed  Expected  Actual    Result
+0    1     1        0       1,000     No slip   Fail
+1    1     30       1       35,000    No slip   Fail
+2    2     1        0       6,500     No slip   Fail
+3    2     4        1       31,000    No slip   Fail
+4    3     1        0       25,000    No slip   Fail
+5    3     12       1       305,000   No slip   Fail
+6    1     7        0       7,000     No slip   Fail
+7    3     3        0       75,000    No slip   Fail
+8    4     1        0       Rejected  Rejected  Pass
+9    2     0        0       Rejected  Rejected  Pass
+
+Summary: 2 passed, 8 failed.
+The program reads the inputs but does not yet calculate or print the slip.
