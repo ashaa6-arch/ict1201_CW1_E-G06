@@ -1,0 +1,39 @@
+# Documentation: Pay-as-you-go Solar Bill (Case 18, Version F)
+
+## Purpose
+Calculates how much a tenant pays a landlord for solar power.
+
+## Inputs
+| Input          | Allowed values                   |
+|----------------|----------------------------------|
+| Plan code      | 1 Daily, 2 Weekly, 3 Monthly     |
+| Periods        | Whole number from 1 to 30        |
+| Missed payment | 1 Yes, 0 No                      |
+
+## Rates (UGX)
+Daily 1,000. Weekly 6,500. Monthly 25,000.
+Reconnection fee 5,000, added once.
+
+## Process
+1. Read and check each input.
+2. Plan charge = rate x periods.
+3. Reconnection fee = 5,000 if missed, otherwise 0.
+4. Total = plan charge + reconnection fee.
+5. Print the receipt.
+
+## Output
+Plan, periods, plan charge, reconnection fee and total.
+
+## Errors
+An invalid input shows a "Rejected" message and the program stops.
+
+## Files (in src)
+- inputs.c: reads and checks the inputs
+- plan.c: works out the plan charge
+- validation.c: works out the reconnection fee
+- reciept.c: prints the receipt
+- solar.h: function declarations
+
+## Current status (27 December 2026)
+The code does not compile because it has three main functions.
+The Process and Output sections describe the intended program.
