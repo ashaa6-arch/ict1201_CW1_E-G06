@@ -1,0 +1,10 @@
+Name:          Ainebyoona Brian
+Reg. number:   VU-BIT-2606-3580-EVE
+Role:          Flowchart designer
+What I produced:
+  - The flowchart for Case 18 Version F (DESIGN/flowchart.pdf),
+    drawn in draw.io from our group's draft
+  - My personal test row 0 screenshot (tests/row0_Ainebyoona.png)
+My main commits (short commit IDs):
+  8366015 Add flowchart for the whole program
+  83bd5c7 Add personal test row 0 for Ainebyoona
