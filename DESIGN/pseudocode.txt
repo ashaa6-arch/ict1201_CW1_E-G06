@@ -1,0 +1,66 @@
+Case 18, Version F: Pay-as-you-go Solar Bill
+Landlord Solar Billing
+Group E-G06
+
+START
+    CONSTANT DAILY_RATE = 1000
+    CONSTANT WEEKLY_RATE = 6500
+    CONSTANT MONTHLY_RATE = 25000
+    CONSTANT RECONNECTION_FEE = 5000
+    CONSTANT MIN_PERIODS = 1
+    CONSTANT MAX_PERIODS = 30
+
+    OUTPUT "Pay-as-you-go Solar Bill"
+    OUTPUT "Landlord Solar Billing"
+    OUTPUT "Group E-G06"
+
+    OUTPUT "Enter plan code (1 = daily, 2 = weekly, 3 = monthly): "
+    INPUT planCode
+
+    IF planCode <> 1 AND planCode <> 2 AND planCode <> 3 THEN
+        OUTPUT "Impossible input: plan code must be 1, 2 or 3"
+    ELSE
+        OUTPUT "Enter number of periods (1 to 30): "
+        INPUT periods
+
+        IF periods < MIN_PERIODS OR periods > MAX_PERIODS OR periods <> INT(periods) THEN
+            OUTPUT "Impossible input: periods must be a whole number from 1 to 30"
+        ELSE
+            OUTPUT "Missed the last payment? (1 = yes, 0 = no): "
+            INPUT missedLastPayment
+
+            IF missedLastPayment <> 0 AND missedLastPayment <> 1 THEN
+                OUTPUT "Impossible input: missed payment must be 1 or 0"
+            ELSE
+                IF planCode = 1 THEN
+                    plan = "daily"
+                    rate = DAILY_RATE
+                ELSE IF planCode = 2 THEN
+                    plan = "weekly"
+                    rate = WEEKLY_RATE
+                ELSE
+                    plan = "monthly"
+                    rate = MONTHLY_RATE
+                END IF
+
+                planCharge = periods * rate
+
+                IF missedLastPayment = 1 THEN
+                    reconnectionFee = RECONNECTION_FEE
+                ELSE
+                    reconnectionFee = 0
+                END IF
+
+                totalToPay = planCharge + reconnectionFee
+
+                OUTPUT "----- SOLAR PAYMENT SLIP -----"
+                OUTPUT "Plan:              ", plan
+                OUTPUT "Periods:           ", periods
+                OUTPUT "Rate:              UGX ", rate
+                OUTPUT "Plan charge:       UGX ", planCharge
+                OUTPUT "Reconnection fee:  UGX ", reconnectionFee
+                OUTPUT "Total to pay:      UGX ", totalToPay
+            END IF
+        END IF
+    END IF
+END
