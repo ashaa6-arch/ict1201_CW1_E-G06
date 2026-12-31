@@ -19,21 +19,17 @@ Reconnection fee 5,000, added once.
 2. Plan charge = rate x periods.
 3. Reconnection fee = 5,000 if missed, otherwise 0.
 4. Total = plan charge + reconnection fee.
-5. Print the receipt.
+5. Print the payment slip.
 
 ## Output
-Plan, periods, plan charge, reconnection fee and total.
+Plan, periods, rate, plan charge, reconnection fee and total.
 
 ## Errors
 An invalid input shows a "Rejected" message and the program stops.
 
 ## Files (in src)
-- inputs.c: reads and checks the inputs
-- plan.c: works out the plan charge
-- validation.c: works out the reconnection fee
-- reciept.c: prints the receipt
-- solar.h: function declarations
+- CW1_SolarBill_Final_G06.c: the whole program (reads and checks
+  the inputs, works out the bill and prints the slip)
 
-## Current status (27 December 2026)
-The code does not compile because it has three main functions.
-The Process and Output sections describe the intended program.
+## Testing
+Test rows 0 to 9 and their results are in the tests folder.
