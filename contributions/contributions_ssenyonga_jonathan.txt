@@ -1,0 +1,8 @@
+Name: Ssenyonga Jonathan
+Registration number: VU-BCS-2607-4797-EVE
+Role: Pseudocode design and development
+
+What I produced:
+- Designed and wrote the GetPlanDetails function to map plan codes (Daily, Weekly, Monthly) to their respective names, billing units, rates, and validation flags.
+- Added default fallback handling in GetPlanDetails to return an invalid flag for unrecognized plan codes.
+- Designed and wrote the PrintReceipt procedure to format and display the Solar Payment Slip, including plan details, periods paid, UGX rates, plan charge, reconnection fee, and total amount due.
