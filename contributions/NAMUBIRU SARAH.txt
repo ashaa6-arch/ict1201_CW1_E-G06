@@ -1,4 +1,6 @@
 Name: NAMUBIRU SARAH
+Reg: VU-BAV-2301-1616-DAY
+Role: Pseudocode
 Group: E-G06
 Case: 18, Version F: Pay-as-you-go Solar Bill
 
