@@ -1,0 +1,11 @@
+Name:        MUMBERE KISEMBO WALTER
+Reg. number:   VU-BIT-2607-2730-EVE
+Role:          Flowchart design 
+
+What I did .
+-Check the code against our  flowchart. Confirm that the rates, rejection messages, title and order of checks match. Record any differences and tell whoever wrote the code. 
+-Review a teammate's part, such as the pseudocode, code or README, and report any mismatches.
+
+My main commits (short commit IDs):
+  8366015 Add flowchart for the whole program
+
