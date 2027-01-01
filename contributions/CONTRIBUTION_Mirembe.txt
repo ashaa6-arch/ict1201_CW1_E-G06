@@ -1,0 +1,12 @@
+Name: Mirembe Mark Mathew
+Reg. number: VU-BIT-2607-4989-EVE
+Role: Coder (processing)
+
+What I produced:
+ - Worked on the processing part: choosing the rate for the
+   plan, plan charge, reconnection fee and total
+ - Updated src/plan.c and src/validation.c
+
+
+My main commits (short commit IDs):
+ 3160c75 Add processing: rate, reconnection fee and total
