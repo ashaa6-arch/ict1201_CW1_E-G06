@@ -1,14 +1,11 @@
 Name: NAKIDAALI JOSEPHINE
 Reg No: VU-BIT-2607-0861-EVE
-Role: Pseudocode design
+Role: Pseudocode design and development
 What I did;
-       I designed and wrote the complete pseudocode for the program
-       Covered input validation (plan code, periods 1-30, missed payment 0/1)
-       Included charge calculations (rates + reconnection fee) and payment slip output
-       Ensured invalid inputs are rejected with no slip printed
-
- my main commits(short commit IDs):
-    75f6ae0 Add pseudocode
+- Designed and wrote the MAIN execution flow of the Pay-As-You-Go Solar Bill pseudocode 
+- Implemented input prompting and early-exit validation handling for plan code, billing periods, and missed-payment status using ReadValidatedInteger.
+- Integrated plan lookup via GetPlanDetails and added fallback invalid-input handling.
+- Wrote the billing calculation logic (planCharge, conditional reconnectionFee, and total) and called PrintReceipt to output the final payment slip.
  
    
 
