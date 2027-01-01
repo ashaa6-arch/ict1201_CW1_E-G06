@@ -1,0 +1,44 @@
+DESIGN DECISION LOG
+Group E-G06, Case 18, Version F: Pay-as-you-go solar bill
+Client: a landlord who bills tenants
+
+Decision 1: How to choose the rate for each plan
+We chose:   switch on the plan code
+We also considered: if / else if
+Why: The plan code is a fixed code (1, 2 or 3), not a range. With
+switch, each plan has its own case that sets the name, rate and unit,
+so it is easy to read and easy to add another plan later.
+
+Decision 2: How to store money amounts
+We chose:   int, in whole shillings
+We also considered: float
+Why: All the landlord's rates are whole shillings and we only multiply
+and add. int avoids rounding errors, so the slip shows the exact amount.
+
+Decision 3: What to do when an input is wrong
+We chose:   show a message naming the wrong input, then stop
+We also considered: asking the user to type it again
+Why: The client's rules say impossible input must be rejected with no
+slip. Stopping is the simplest way to be sure a wrong bill is never
+printed. Asking again would need a loop, which this coursework does
+not need.
+
+Decision 4: When to check the inputs
+We chose:   check each input straight after it is typed
+We also considered: reading all three inputs, then checking them
+Why: The user finds out about a mistake at once. For example, if the
+plan code is 4, there is no reason to ask for the number of periods.
+
+Decision 5: How to catch input that is not a whole number
+We chose:   read the number and the next character with scanf("%d%c")
+and accept it only if the next character is a new line
+We also considered: scanf("%d") on its own
+Why: With "%d" alone, typing 2.5 would be read as 2 and the tenant
+would be charged for the wrong number of periods. Our check rejects
+2.5 and letters without crashing.
+
+Decision 6: Where to keep the rates, fee and limits
+We chose:   named constants with #define at the top of the file
+We also considered: typing the numbers directly in the calculations
+Why: If the landlord changes a price, it is changed in one place only.
+This helped us when we corrected the reconnection fee from 500 to 5000.
