@@ -21,3 +21,30 @@ FUNCTION ReadValidatedInteger(prompt, minVal, maxVal, errorMessage) -> INTEGER
 
     RETURN value
 END FUNCTION
+
+FUNCTION GetPlanDetails(planCode) -> (planName, unit, rate, isValid)
+    SWITCH planCode OF
+        CASE DAILY_PLAN:
+            RETURN ("Daily", "Day(s)", DAILY_RATE, TRUE)
+        CASE WEEKLY_PLAN:
+            RETURN ("Weekly", "Week(s)", WEEKLY_RATE, TRUE)
+        CASE MONTHLY_PLAN:
+            RETURN ("Monthly", "Month(s)", MONTHLY_RATE, TRUE)
+        DEFAULT:
+            RETURN ("", "", 0, FALSE)
+    END SWITCH
+END FUNCTION
+
+PROCEDURE PrintReceipt(planName, periods, unit, rate, planCharge, reconnectionFee, total)
+    DISPLAY "----------------------------------"
+    DISPLAY "        SOLAR PAYMENT SLIP"
+    DISPLAY "----------------------------------"
+    DISPLAY "Plan             : " + planName
+    DISPLAY "Paid for         : " + periods + " " + unit
+    DISPLAY "Rate             : UGX " + rate
+    DISPLAY "Plan charge      : UGX " + planCharge
+    DISPLAY "Reconnection fee : UGX " + reconnectionFee
+    DISPLAY "----------------------------------"
+    DISPLAY "Total to pay     : UGX " + total
+    DISPLAY "----------------------------------"
+END PROCEDURE
