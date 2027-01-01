@@ -1,13 +1,11 @@
-Name: NAMUBIRU SARAH
-Reg: VU-BAV-2301-1616-DAY
+NAMUBIRU SARAH
+Registration No: VU-BAV-2301-1616-DAY
 Role: Pseudocode
-Group: E-G06
-Case: 18, Version F: Pay-as-you-go Solar Bill
 
-My contribution:
-1. I wrote the pseudocode for the Pay-as-you-go Solar Bill program.
-2. I structured the pseudocode with nested selection to validate the plan code, the number of periods, and the missed payment input.
-3. I aligned the pseudocode with the C code and flowchart by using the same variable names: planCode, planName, periods, missed, rate, unit, planCharge, reconnection and total.
-4. I added the three title lines and the same "Rejected!!!" error messages used in the code.
-5. I tested the pseudocode logic using valid and invalid inputs.
-6. I reviewed the flowchart, IPO table and code for consistency with the pseudocode.
+CONTRIBUTIONS:
+1. Wrote Pseudocode Part 1 for Case 18, Version F: Pay-as-you-go Solar Bill for Landlord Solar Billing, Group E-G06.
+2. Defined the constants: DAILY_PLAN = 1, WEEKLY_PLAN = 2, MONTHLY_PLAN = 3, DAILY_RATE = 1000, WEEKLY_RATE = 6500, MONTHLY_RATE = 25000 and RECONNECTION_FEE = 5000.
+3. Defined MIN_PERIOD = 1, MAX_PERIOD = 30, YES = 1, NO = 0 and INVALID = -1.
+4. Wrote FUNCTION ReadValidatedInteger(prompt, minVal, maxVal, errorMessage) to read and validate integer input.
+5. Added validation to check if reading failed, trailingChar is not newline, or value is below minVal or above maxVal, then display errorMessage and return INVALID.
+6. Returned the value when the input is valid, and aligned the constants and function with the C code.
