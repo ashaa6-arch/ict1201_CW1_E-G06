@@ -3,64 +3,64 @@ Landlord Solar Billing
 Group E-G06
 
 START
-    CONSTANT DAILY_RATE = 1000
-    CONSTANT WEEKLY_RATE = 6500
-    CONSTANT MONTHLY_RATE = 25000
-    CONSTANT RECONNECTION_FEE = 5000
-    CONSTANT MIN_PERIODS = 1
-    CONSTANT MAX_PERIODS = 30
-
     OUTPUT "Pay-as-you-go Solar Bill"
     OUTPUT "Landlord Solar Billing"
     OUTPUT "Group E-G06"
 
+    CONSTANT DAILY_RATE = 1000
+    CONSTANT WEEKLY_RATE = 6500
+    CONSTANT MONTHLY_RATE = 25000
+    CONSTANT RECONNECTION_FEE = 5000
 
     OUTPUT "Enter plan code (1 = daily, 2 = weekly, 3 = monthly): "
     INPUT planCode
 
-    IF planCode <> 1 AND planCode <> 2 AND planCode <> 3 THEN
-        OUTPUT "Impossible input: plan code must be 1, 2 or 3"
+    IF planCode is not 1, 2 or 3 THEN
+        OUTPUT "Rejected!!!, Plan must be 1 or 2 or 3"
     ELSE
         OUTPUT "Enter number of periods (1 to 30): "
         INPUT periods
 
-        IF periods < MIN_PERIODS OR periods > MAX_PERIODS OR periods <> INT(periods) THEN
-            OUTPUT "Impossible input: periods must be a whole number from 1 to 30"
+        IF periods is not a whole number from 1 to 30 THEN
+            OUTPUT "Rejected!!!, Number of days, weeks or months must be a whole number from 1 to 30"
         ELSE
             OUTPUT "Missed the last payment? (1 = yes, 0 = no): "
-            INPUT missedLastPayment
+            INPUT missed
 
-            IF missedLastPayment <> 0 AND missedLastPayment <> 1 THEN
-                OUTPUT "Impossible input: missed payment must be 1 or 0"
+            IF missed is not 1 or 0 THEN
+                OUTPUT "Rejected!!!, Missed the last payment must be either 1 (Yes) or 0 (No)"
             ELSE
                 IF planCode = 1 THEN
-                    plan = "daily"
+                    planName = "Daily"
                     rate = DAILY_RATE
+                    unit = "Day(s)"
                 ELSE IF planCode = 2 THEN
-                    plan = "weekly"
+                    planName = "Weekly"
                     rate = WEEKLY_RATE
+                    unit = "Week(s)"
                 ELSE
-                    plan = "monthly"
+                    planName = "Monthly"
                     rate = MONTHLY_RATE
+                    unit = "Month(s)"
                 END IF
 
-                planCharge = periods * rate
+                planCharge = rate * periods
 
-                IF missedLastPayment = 1 THEN
-                    reconnectionFee = RECONNECTION_FEE
+                IF missed = 1 THEN
+                    reconnection = RECONNECTION_FEE
                 ELSE
-                    reconnectionFee = 0
+                    reconnection = 0
                 END IF
 
-                totalToPay = planCharge + reconnectionFee
+                total = planCharge + reconnection
 
                 OUTPUT "----- SOLAR PAYMENT SLIP -----"
-                OUTPUT "Plan:              ", plan
-                OUTPUT "Periods:           ", periods
+                OUTPUT "Plan:              ", planName
+                OUTPUT "Periods:           ", periods, " ", unit
                 OUTPUT "Rate:              UGX ", rate
                 OUTPUT "Plan charge:       UGX ", planCharge
-                OUTPUT "Reconnection fee:  UGX ", reconnectionFee
-                OUTPUT "Total to pay:      UGX ", totalToPay
+                OUTPUT "Reconnection fee:  UGX ", reconnection
+                OUTPUT "Total to pay:      UGX ", total
             END IF
         END IF
     END IF
