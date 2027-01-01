@@ -1,10 +1,18 @@
 Name:          Ainebyoona Brian
 Reg. number:   VU-BIT-2606-3580-EVE
-Role:          Flowchart designer
+Role:          Flowchart designer, and design decision log
 What I produced:
   - The flowchart for Case 18 Version F (DESIGN/flowchart.pdf),
-    drawn in draw.io from our group's draft
-  - My personal test row 0 screenshot (tests/row0_Ainebyoona.png)
+    drawn in draw.io from our group's draft. I checked it against
+    the IPO table and the final code so that the steps, names and
+    messages match.
+  - The design decision log (DESIGN_DECISIONS.txt), with six
+    decisions based on our final code.
+  - My personal test row 0 screenshot (tests/row0_Ainebyoona.png),
+    with the correct total of UGX 1,000.
+  - I reported that the reconnection fee in the code was 500
+    instead of the 5,000 on the test-data sheet. Sula corrected it.
 My main commits (short commit IDs):
   8366015 Add flowchart for the whole program
   83bd5c7 Add personal test row 0 for Ainebyoona
+  a004881 Add design decision log
