@@ -1,0 +1,51 @@
+Problem statement
+The business needs a computer program to calculate the bills that customers or tenants are required to pay for electricity, water and solar services. Calculating these bills manually may lead to errors, delays and inconsistent charges.
+
+The proposed computer program will help the business calculate the correct amount payable by each customer based on the information entered and the rates and rules provided in Version F of the coursework test-data sheet. It will also display a clear receipt showing the bill details and the total amount payable in Uganda shillings (UGX).
+2. Objectives of the program
+The program is expected to:
+1. Accept the required information from the user.
+2. Check that the entered information is valid.
+3. Calculate the electricity bill using the given rates.
+4. Calculate the water bill using the given rates.
+5. Calculate the solar bill using the given rates and conditions.
+6. Calculate the total amount payable.
+7. Display a clear receipt showing the different charges and total bill.
+8. Reject invalid information and display an appropriate error message.
+3. Input, Process and Output (IPO) analysis
+Input	Process	Output
+Customer or tenant details, as required	Accept and validate the details	Customer details
+Electricity information	Apply the electricity charging rules	Electricity charge
+Water information	Apply the water charging rules	Water charge
+Solar information	Apply the solar charging rules	Solar charge
+Other required information	Apply the relevant conditions and calculations	Any additional charge or decision
+Valid information	Add all applicable charges	Total amount payable in UGX
+4. Processing requirements
+The program will perform the following operations:
+- Receive the required customer and utility information.
+- Validate the information to ensure that it falls within the permitted limits.
+- Use the electricity, water and solar rates provided in Version F.
+- Apply the correct mathematical formulas and conditions.
+- Add the applicable charges to obtain the total bill.
+- Display the results in a well-organised receipt.
+- Stop the calculation and display an error message if invalid information is entered.
+5. Expected output
+The program should display:
+- The program name.
+- The business name.
+- The group number: PF GROUP EG06.
+- Customer or tenant information, where required.
+- Electricity charges.
+- Water charges.
+- Solar charges.
+- Any other applicable charges or decisions.
+- Total amount payable in UGX.
+- An error message where invalid information is entered.
+6. Program limitations and constraints
+1. The program must be written in the C programming language.
+2. It must use the rates and limits provided in Version F.
+3. All monetary values must be calculated in whole Uganda shillings.
+4. Invalid inputs must be rejected before calculations are performed.
+5. The program must follow the required input order.
+6. The program should use named constants for the given rates and limits.
+7. The program must be tested using the provided test rows.
