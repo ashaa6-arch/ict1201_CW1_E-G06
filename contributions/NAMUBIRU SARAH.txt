@@ -1,0 +1,11 @@
+Name: NAMUBIRU SARAH
+Group: E-G06
+Case: 18, Version F: Pay-as-you-go Solar Bill
+
+My contribution:
+1. I wrote the pseudocode for the Pay-as-you-go Solar Bill program.
+2. I structured the pseudocode with nested selection to validate the plan code, the number of periods, and the missed payment input.
+3. I aligned the pseudocode with the C code and flowchart by using the same variable names: planCode, planName, periods, missed, rate, unit, planCharge, reconnection and total.
+4. I added the three title lines and the same "Rejected!!!" error messages used in the code.
+5. I tested the pseudocode logic using valid and invalid inputs.
+6. I reviewed the flowchart, IPO table and code for consistency with the pseudocode.
