@@ -2,66 +2,94 @@ Case 18, Version F: Pay-as-you-go Solar Bill
 Landlord Solar Billing
 Group E-G06
 
-START
-    OUTPUT "Pay-as-you-go Solar Bill"
-    OUTPUT "Landlord Solar Billing"
-    OUTPUT "Group E-G06"
+CONSTANTS:
+    DAILY_PLAN = 1, WEEKLY_PLAN = 2, MONTHLY_PLAN = 3
+    DAILY_RATE = 1000, WEEKLY_RATE = 6500, MONTHLY_RATE = 25000
+    RECONNECTION_FEE = 5000
+    MIN_PERIOD = 1, MAX_PERIOD = 30
+    YES = 1, NO = 0
+    INVALID = -1
 
-    CONSTANT DAILY_RATE = 1000
-    CONSTANT WEEKLY_RATE = 6500
-    CONSTANT MONTHLY_RATE = 25000
-    CONSTANT RECONNECTION_FEE = 5000
+FUNCTION ReadValidatedInteger(prompt, minVal, maxVal, errorMessage) -> INTEGER
+    DISPLAY prompt
+    READ value, trailingChar
 
-    OUTPUT "Enter plan code (1 = daily, 2 = weekly, 3 = monthly): "
-    INPUT planCode
-
-    IF planCode is not 1, 2 or 3 THEN
-        OUTPUT "Rejected!!!, Plan must be 1 or 2 or 3"
-    ELSE
-        OUTPUT "Enter number of periods (1 to 30): "
-        INPUT periods
-
-        IF periods is not a whole number from 1 to 30 THEN
-            OUTPUT "Rejected!!!, Number of days, weeks or months must be a whole number from 1 to 30"
-        ELSE
-            OUTPUT "Missed the last payment? (1 = yes, 0 = no): "
-            INPUT missed
-
-            IF missed is not 1 or 0 THEN
-                OUTPUT "Rejected!!!, Missed the last payment must be either 1 (Yes) or 0 (No)"
-            ELSE
-                IF planCode = 1 THEN
-                    planName = "Daily"
-                    rate = DAILY_RATE
-                    unit = "Day(s)"
-                ELSE IF planCode = 2 THEN
-                    planName = "Weekly"
-                    rate = WEEKLY_RATE
-                    unit = "Week(s)"
-                ELSE
-                    planName = "Monthly"
-                    rate = MONTHLY_RATE
-                    unit = "Month(s)"
-                END IF
-
-                planCharge = rate * periods
-
-                IF missed = 1 THEN
-                    reconnection = RECONNECTION_FEE
-                ELSE
-                    reconnection = 0
-                END IF
-
-                total = planCharge + reconnection
-
-                OUTPUT "----- SOLAR PAYMENT SLIP -----"
-                OUTPUT "Plan:              ", planName
-                OUTPUT "Periods:           ", periods, " ", unit
-                OUTPUT "Rate:              UGX ", rate
-                OUTPUT "Plan charge:       UGX ", planCharge
-                OUTPUT "Reconnection fee:  UGX ", reconnection
-                OUTPUT "Total to pay:      UGX ", total
-            END IF
-        END IF
+    IF read failed OR trailingChar IS NOT newline OR value < minVal OR value > maxVal THEN
+        DISPLAY errorMessage
+        RETURN INVALID
     END IF
-END
+
+    RETURN value
+END FUNCTION
+
+FUNCTION GetPlanDetails(planCode) -> (planName, unit, rate, isValid)
+    SWITCH planCode OF
+        CASE DAILY_PLAN:
+            RETURN ("Daily", "Day(s)", DAILY_RATE, TRUE)
+        CASE WEEKLY_PLAN:
+            RETURN ("Weekly", "Week(s)", WEEKLY_RATE, TRUE)
+        CASE MONTHLY_PLAN:
+            RETURN ("Monthly", "Month(s)", MONTHLY_RATE, TRUE)
+        DEFAULT:
+            RETURN ("", "", 0, FALSE)
+    END SWITCH
+END FUNCTION
+
+PROCEDURE PrintReceipt(planName, periods, unit, rate, planCharge, reconnectionFee, total)
+    DISPLAY "----------------------------------"
+    DISPLAY "        SOLAR PAYMENT SLIP"
+    DISPLAY "----------------------------------"
+    DISPLAY "Plan             : " + planName
+    DISPLAY "Paid for         : " + periods + " " + unit
+    DISPLAY "Rate             : UGX " + rate
+    DISPLAY "Plan charge      : UGX " + planCharge
+    DISPLAY "Reconnection fee : UGX " + reconnectionFee
+    DISPLAY "----------------------------------"
+    DISPLAY "Total to pay     : UGX " + total
+    DISPLAY "----------------------------------"
+END PROCEDURE
+
+MAIN:
+    DISPLAY "PAY-AS-YOU-GO SOLAR BILL"
+    DISPLAY "Landlord Solar Billing"
+    DISPLAY "Group E-G06"
+
+    planCode <- ReadValidatedInteger(
+        "ENTER PLAN CODE (1-Daily, 2-Weekly, 3-Monthly): ",
+        DAILY_PLAN, MONTHLY_PLAN,
+        "Rejected!!!, Plan must be 1 or 2 or 3"
+    )
+    IF planCode = INVALID THEN STOP
+
+    periods <- ReadValidatedInteger(
+        "ENTER NUMBER OF DAYS, WEEKS OR MONTHS (1 - 30): ",
+        MIN_PERIOD, MAX_PERIOD,
+        "Rejected!!!, Number of days, weeks or months must be a whole number from 1 to 30"
+    )
+    IF periods = INVALID THEN STOP
+
+    missed <- ReadValidatedInteger(
+        "MISSED THE LAST PAYMENT? (1-Yes OR 0-No): ",
+        NO, YES,
+        "Rejected!!!, Missed the last payment must be either 1 (Yes) or 0 (No)"
+    )
+    IF missed = INVALID THEN STOP
+
+    (planName, unit, rate, isValid) <- GetPlanDetails(planCode)
+    IF NOT isValid THEN
+        DISPLAY "Invalid input"
+        STOP
+    END IF
+
+    planCharge <- rate * periods
+
+    IF missed = YES THEN
+        reconnectionFee <- RECONNECTION_FEE
+    ELSE
+        reconnectionFee <- 0
+    END IF
+
+    total <- planCharge + reconnectionFee
+
+    CALL PrintReceipt(planName, periods, unit, rate, planCharge, reconnectionFee, total)
+END MAIN
