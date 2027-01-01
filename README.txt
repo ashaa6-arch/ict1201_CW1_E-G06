@@ -11,7 +11,7 @@ MEMBERS
 Name                  Reg. number          Role
 Nyende Abdul Benzo    VU-BSF-2607-3390-EVE Testing and documentation
 Ainebyoona Brian      VU-BIT-2606-3580-EVE Flowchart designer
-<name>                <reg. number>        <role>
+Bwire Emmanuel       VU-BIT-2607-1288-EVE   Problem Analyst 
 
 WHAT THE PROGRAM DOES
 Asks for a plan code, the number of periods and whether the last
