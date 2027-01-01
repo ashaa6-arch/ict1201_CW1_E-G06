@@ -48,3 +48,48 @@ PROCEDURE PrintReceipt(planName, periods, unit, rate, planCharge, reconnectionFe
     DISPLAY "Total to pay     : UGX " + total
     DISPLAY "----------------------------------"
 END PROCEDURE
+
+MAIN:
+    DISPLAY "PAY-AS-YOU-GO SOLAR BILL"
+    DISPLAY "Landlord Solar Billing"
+    DISPLAY "Group E-G06"
+
+    planCode <- ReadValidatedInteger(
+        "ENTER PLAN CODE (1-Daily, 2-Weekly, 3-Monthly): ",
+        DAILY_PLAN, MONTHLY_PLAN,
+        "Rejected!!!, Plan must be 1 or 2 or 3"
+    )
+    IF planCode = INVALID THEN STOP
+
+    periods <- ReadValidatedInteger(
+        "ENTER NUMBER OF DAYS, WEEKS OR MONTHS (1 - 30): ",
+        MIN_PERIOD, MAX_PERIOD,
+        "Rejected!!!, Number of days, weeks or months must be a whole number from 1 to 30"
+    )
+    IF periods = INVALID THEN STOP
+
+    missed <- ReadValidatedInteger(
+        "MISSED THE LAST PAYMENT? (1-Yes OR 0-No): ",
+        NO, YES,
+        "Rejected!!!, Missed the last payment must be either 1 (Yes) or 0 (No)"
+    )
+    IF missed = INVALID THEN STOP
+
+    (planName, unit, rate, isValid) <- GetPlanDetails(planCode)
+    IF NOT isValid THEN
+        DISPLAY "Invalid input"
+        STOP
+    END IF
+
+    planCharge <- rate * periods
+
+    IF missed = YES THEN
+        reconnectionFee <- RECONNECTION_FEE
+    ELSE
+        reconnectionFee <- 0
+    END IF
+
+    total <- planCharge + reconnectionFee
+
+    CALL PrintReceipt(planName, periods, unit, rate, planCharge, reconnectionFee, total)
+END MAIN
