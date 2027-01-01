@@ -1,0 +1,23 @@
+Case 18, Version F: Pay-as-you-go Solar Bill
+Landlord Solar Billing
+Group E-G06
+
+CONSTANTS:
+    DAILY_PLAN = 1, WEEKLY_PLAN = 2, MONTHLY_PLAN = 3
+    DAILY_RATE = 1000, WEEKLY_RATE = 6500, MONTHLY_RATE = 25000
+    RECONNECTION_FEE = 5000
+    MIN_PERIOD = 1, MAX_PERIOD = 30
+    YES = 1, NO = 0
+    INVALID = -1
+
+FUNCTION ReadValidatedInteger(prompt, minVal, maxVal, errorMessage) -> INTEGER
+    DISPLAY prompt
+    READ value, trailingChar
+
+    IF read failed OR trailingChar IS NOT newline OR value < minVal OR value > maxVal THEN
+        DISPLAY errorMessage
+        RETURN INVALID
+    END IF
+
+    RETURN value
+END FUNCTION
