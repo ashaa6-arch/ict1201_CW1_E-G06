@@ -1,0 +1,12 @@
+Name: ASHABA SUMAYYA ABDUBAST
+Registration number: VU-BCS-2607-5367-EVE
+Role: Group leader, Repository management, coordination and project organization, verification of all required inputs and coding & testing.
+
+What I produced:
+- Coordinated and supervised the group throughout the coursework.
+- Distributed tasks among group members and monitored progress.
+- Established and managed the GitHub repository.
+- Organized the project folders and managed collaborative development.
+- Monitored code submissions, commits and project integration.
+- Participated in programming, debugging and testing.
+- Coordinated final project organization and submission preparation.
