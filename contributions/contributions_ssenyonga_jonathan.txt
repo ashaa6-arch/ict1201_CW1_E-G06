@@ -1,6 +1,6 @@
 Name: Ssenyonga Jonathan
 Registration number: VU-BCS-2607-4797-EVE
-Role: Pseudocode design and development
+Role: Pseudocode design and development, repository management.
 
 What I produced:
 - Designed and wrote the GetPlanDetails function to map plan codes (Daily, Weekly, Monthly) to their respective names, billing units, rates, and validation flags.
