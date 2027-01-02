@@ -1,0 +1,10 @@
+Name: Nakalungi Lisa Leyonce
+Registration number: VU-BIT-2607-2508-EVE
+Role: IPO table developer
+
+What I produced:
+- Analysed the coursework problem and identified the program requirements.
+- Identified the required inputs, processing activities and expected outputs.
+- Developed the Input–Process–Output (IPO) table.
+- Identified and documented the program's functional requirements.
+- Assisted in defining the expected behaviour of the program.
