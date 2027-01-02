@@ -1,0 +1,16 @@
+Name:          Nyende Abdul Benzo
+Reg. number:   VU-BSF-2607-3390-EVE
+Role:          Testing and documentation
+What I produced:
+  - The test tables for the program (tests folder)
+  - The testing instructions (tests/readme.txt)
+  - The project Documentation file
+  - The README with project details and how to compile and run
+My main commits (short commit IDs):
+  700bf6e Create Documentation
+  f0dce69 Create test table 2
+  0807860 Revise documentation for payment slip and testing
+  3f8e1eb Update README with project details and instructions
+  562ccf9 Create README.txt
+  88c4b08 Create test table3
+  b8c2d49 Update readme.txt
