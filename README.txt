@@ -19,7 +19,7 @@ Nyende Abdul Benzo        VU-BSF-2607-3390-EVE  Testing and documentation
 Mumbere Kisembo Walter    VU-BIT-2607-2730-EVE  Flowchart design
 Bwogi Micheal Kevin       VU-BIT-2607-1162-EVE  IPO table and rules of the program version
 Namubiru Sarah            VU-BAV-2301-1616-DAY  pseudocode design and development
-Ainebyoona Brian          VU-BIT-2607-3580-EVE  Flowchart designer
+Ainebyoona Brian          VU-BIT-2607-3580-EVE  Flowchart designer and design decision log
 Ashir Ulhaq               VU-BBC-2607-3384-EVE  Testing and Readme
 Bwire Emmanuel            VU-BIT-2607-1288-EVE  Problem Analyst
 
