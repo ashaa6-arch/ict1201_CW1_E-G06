@@ -1,0 +1,7 @@
+Name: ASHIR ULHAQ
+Registration No: VU-BBC-2607-3384-EVE
+role : Testing and Readme
+wat i  contributed
+I tested our Pay-as-you-go Solar Bill program by checking the plan codesnumber of periods and missed-payment option, including invalid inputs that should be rejected without printing a slip. 
+I recorded the results in tests/test_table.txt and saved the screenshots in the tests folder. 
+I also wrote the README, which describes what the program does, how to compile and run it, and where to find the tests.
