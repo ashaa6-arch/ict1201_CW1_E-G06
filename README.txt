@@ -11,14 +11,14 @@ MEMBERS
 Name                      Reg. number           Role
 Ashaba Sumayyah Abdubast  VU-BCS-2607-5367-EVE  Group leader
 Mwesigye Sula             VU-BIT-2607-2136-EVE  Coordinator for coding
-Ssenyonga Jonathan        VU-BCS-2607-4797-EVE  <role>
-Nakidaali Josephine       VU-BIT-2607-0861-EVE  <role>
+Ssenyonga Jonathan        VU-BCS-2607-4797-EVE  pseudocode design and development
+Nakidaali Josephine       VU-BIT-2607-0861-EVE  pseudocode design and development
 Mirembe Mark Mathew       VU-BIT-2607-4989-EVE  <role>
 Nakalungi Lisa Leyonce    VU-DIT-2607-2508-EVE  <role>
 Nyende Abdul Benzo        VU-BSF-2607-3390-EVE  Testing and documentation
 Mumbere Kisembo Walter    VU-BIT-2607-2730-EVE  <role>
 Bwogi Micheal Kevin       VU-BIT-2607-1162-EVE  <role>
-Namubiru Sarah            VU-BAV-2301-1616-DAY  <role>
+Namubiru Sarah            VU-BAV-2301-1616-DAY  pseudocode design and development
 Ainebyoona Brian          VU-BIT-2607-3580-EVE  Flowchart designer
 Ashir Ulhaq               VU-BBC-2607-3384-EVE  Testing and Readme
 Bwire Emmanuel            VU-BIT-2607-1288-EVE  Problem Analyst
